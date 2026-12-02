@@ -2605,7 +2605,7 @@ public function save_horas_extraordinarias($array_trabajadores,$mes,$anno){
             if($perint >= 202508){
                 $porc_cap_individual = 0.1/100;
                 $porc_seg_social_prev = 0.9/100;
-                $porc_çot_exp_vida = 0.72/100;
+                $porc_çot_exp_vida = 0.71/100;
 
             }else{
                 $porc_cap_individual = 0;
@@ -2924,9 +2924,15 @@ public function save_horas_extraordinarias($array_trabajadores,$mes,$anno){
 				$sueldo_calculo_sis = $sueldo_calculo_sis > $sueldo_imponible_afp ? $sueldo_imponible_afp : $sueldo_calculo_sis;
 				$seginvalidez = round($sueldo_calculo_sis*($parametros['tasasis']/100),0);
 
-		/*
-					
-			if($trabajador->id_personal == 20911){
+		
+
+
+			}
+
+
+			/*		
+			if($trabajador->id_personal == 20867){
+				var_dump_new($trabajador->pensionado);
 				var_dump_new($seginvalidez);
 				var_dump_new($sueldo_calculo_sis);
 				var_dump_new($sueldo_base_mes);
@@ -2936,9 +2942,7 @@ public function save_horas_extraordinarias($array_trabajadores,$mes,$anno){
 				var_dump_new($monto_semana_corrida);
 				var_dump_new($monto_horas50);
 				var_dump_new($monto_horas100);//exit;
-			}*/
-
-			}
+			}*/			
 			#$seginvalidez = $trabajador->pensionado == 1 ? 0 : round($sueldo_imponible*($parametros->tasasis/100),0);
 			#SI TRABAJADOR TIENE LICENCIA MEDIDA, ENTONCES SE CALCULA POR SUELDO IMPONIBLE PROPORCIONAL A DIAS TRABAJADOS
 			#Y POR DIAS NO TRABAJADOS, EL PROPORCIONAL AL SUELDO IMPONIBLE ANTEIOR.  SI NO EXISTE, EN BASE AL CONTRATO
@@ -3038,7 +3042,8 @@ limit 1		*/
 
 
 					#CALCULAMOS EL PROPORCIONAL
-					$imponibles_no_trabajo = round(($sueldoprevio/$diastrabajo)*($diastrabajo-$dias_trabajados),0);	
+					//$imponibles_no_trabajo = round(($sueldoprevio/$diastrabajo)*($diastrabajo-$dias_trabajados),0);	
+					$imponibles_no_trabajo = round(($sueldoprevio/$diastrabajo)*$dias_licencia,0);	
 
 				}else if($sueldo_mes_anterior){
 
@@ -3057,11 +3062,13 @@ limit 1		*/
 					$sueldo_imponible_ant = $datos_remuneracion_ant->sueldoimponible;
 					
 					#CALCULAMOS EL PROPORCIONAL
-					$imponibles_no_trabajo = round(($sueldo_imponible_ant/$diastrabajo)*($diastrabajo-$dias_trabajados),0);	
+					//$imponibles_no_trabajo = round(($sueldo_imponible_ant/$diastrabajo)*($diastrabajo-$dias_trabajados),0);	
+					$imponibles_no_trabajo = round(($sueldo_imponible_ant/$diastrabajo)*$dias_licencia,0);	
 
 				}else{
 
-					$imponibles_no_trabajo = round((($trabajador->sueldobase + $aguinaldo_bruto + $bonos_imponibles + $gratificacion)/$diastrabajo)*($diastrabajo-$dias_trabajados),0);
+					//$imponibles_no_trabajo = round((($trabajador->sueldobase + $aguinaldo_bruto + $bonos_imponibles + $gratificacion)/$diastrabajo)*($diastrabajo-$dias_trabajados),0);
+					$imponibles_no_trabajo = round((($trabajador->sueldobase + $aguinaldo_bruto + $bonos_imponibles + $gratificacion)/$diastrabajo)*$dias_licencia,0);
 
 				}
 
@@ -3101,11 +3108,14 @@ limit 1		*/
 			$suma_impuesto += $impuesto;
 
 			/*
-			if($trabajador->id_personal == 20911){
+			if($trabajador->id_personal == 20867){
 
-				echo '-----';
+				echo '+++-----++++';
 				var_dump_new($imponibles_no_trabajo);
 				var_dump_new($diastrabajo);
+				var_dump_new($dias_trabajados);
+				var_dump_new($dias_licencia);
+
 
 				var_dump_new($seginvalidez);
 				var_dump_new($aportepatronal);
@@ -6489,8 +6499,8 @@ public function previred($datos_remuneracion, $idcentrocosto = null){
 
 	                }
 
-	               /* 
-            		if($idtrabajador == 21819){
+	                /*
+            		if($idtrabajador == 20867){
             			echo '<pre>';
             			//var_dump($remuneraciones_ant);
             			var_dump($cot_expectativa_vida);
@@ -6517,9 +6527,9 @@ public function previred($datos_remuneracion, $idcentrocosto = null){
 				                //exit;
 								$cot_expectativa_vida += round($rentaimponible_mes_anterior * (0.72/100),0);
 
-								if($periodo_ant > 202608){
+								/*if($periodo_ant > 202608){
 									$cot_rentabilidad_protegida += round($rentaimponible_mes_anterior * (0.9/100),0);
-								}
+								}*/
 								
 
 
@@ -6527,9 +6537,9 @@ public function previred($datos_remuneracion, $idcentrocosto = null){
 
 		            			$rentaimponible_mes_anterior = 0;
 		            			$cot_expectativa_vida += round($rentaimponible_mes_anterior * (0.72/100),0);
-		            			if($periodo_ant > 202608){
+		            			/*if($periodo_ant > 202608){
 									$cot_rentabilidad_protegida += round($rentaimponible_mes_anterior * (0.9/100),0);
-								}
+								}*/
 		            			
 
 		            		}
@@ -6537,8 +6547,8 @@ public function previred($datos_remuneracion, $idcentrocosto = null){
 
 
 
-	              /*  
-            		if($idtrabajador == 21819){
+	              /*
+            		if($idtrabajador == 20867){
             			echo '<pre>';
             			var_dump($tiene_licencia);
             			var_dump($sueldoimponible_ant);
