@@ -6525,7 +6525,7 @@ public function previred($datos_remuneracion, $idcentrocosto = null){
 				                //var_dump($rentaimponible_mes_anterior);
 				                //var_dump(($rentaimponible_mes_anterior/30)*$dias_licencia);
 				                //exit;
-								$cot_expectativa_vida += round($rentaimponible_mes_anterior * (0.72/100),0);
+								$cot_expectativa_vida += round($rentaimponible_mes_anterior * (0.71/100),0);
 
 								/*if($periodo_ant > 202608){
 									$cot_rentabilidad_protegida += round($rentaimponible_mes_anterior * (0.9/100),0);
@@ -6536,7 +6536,7 @@ public function previred($datos_remuneracion, $idcentrocosto = null){
 		            		}else{
 
 		            			$rentaimponible_mes_anterior = 0;
-		            			$cot_expectativa_vida += round($rentaimponible_mes_anterior * (0.72/100),0);
+		            			$cot_expectativa_vida += round($rentaimponible_mes_anterior * (0.71/100),0);
 		            			/*if($periodo_ant > 202608){
 									$cot_rentabilidad_protegida += round($rentaimponible_mes_anterior * (0.9/100),0);
 								}*/
